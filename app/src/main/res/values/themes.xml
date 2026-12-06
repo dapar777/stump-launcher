@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Stump" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FDF6E3</item>
+        <item name="android:statusBarColor">#FDF6E3</item>
+        <item name="android:navigationBarColor">#FDF6E3</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:colorAccent">#CB4B16</item>
+    </style>
+    <style name="Stump.Jingle">
+        <item name="android:windowBackground">#F7F5F0</item>
+        <item name="android:statusBarColor">#F7F5F0</item>
+        <item name="android:navigationBarColor">#F7F5F0</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+    </style>
+</resources>
