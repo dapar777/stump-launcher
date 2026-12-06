@@ -10,7 +10,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.ContactsContract
-import android.provider.MediaStore
 import android.provider.Telephony
 import android.view.Gravity
 import android.view.View
@@ -34,6 +33,7 @@ class HomeActivity : Activity() {
     private lateinit var content: LinearLayout
     private var pickSlot = 0
     private var registered = false
+    private var builtScale = 0f
 
     private val tick = object : Runnable {
         override fun run() {
@@ -64,7 +64,8 @@ class HomeActivity : Activity() {
         scroll.isFillViewport = true
         scroll.setBackgroundColor(Pal.cardsBg)
         val root = vbox(12)
-        root.setPadding(dp(20), dp(24), dp(20), dp(20))
+        root.setPadding(dp(20), dp(20), dp(20), dp(16))
+        builtScale = Pal.scale
         scroll.addView(root, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
 
         // hlavička: čas a datum (dlouhé podržení = nastavení)
@@ -111,16 +112,8 @@ class HomeActivity : Activity() {
         val unread = Data.unreadSmsCount(this)
         content.addView(gridRow(
             appTile("Zprávy", R.drawable.ic_message, unread) { openSms() },
-            appTile("Fotoaparát", R.drawable.ic_camera, 0) {
-                safeStart(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
-            },
-        ))
-        content.addView(gridRow(
             appTile("Fotky", R.drawable.ic_image, 0) {
                 safeStart(Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_GALLERY))
-            },
-            appTile("Aplikace", R.drawable.ic_grid, 0) {
-                startActivity(Intent(this, AppsActivity::class.java))
             },
         ))
     }
@@ -140,7 +133,7 @@ class HomeActivity : Activity() {
         tile.setPadding(dp(8), dp(10), dp(8), dp(10))
         if (p == null) {
             pressable(tile, shape(0x00000000, 20, Pal.dashed, 1.5f, dashed = true))
-            tile.minimumHeight = dp(112)
+            tile.minimumHeight = dp(96)
             tile.addView(icon(R.drawable.ic_plus, 36, Pal.text2))
             tile.addView(label("Přidat", 20f, Pal.text2, bold = true))
             tile.contentDescription = "Přidat kontakt"
@@ -148,7 +141,7 @@ class HomeActivity : Activity() {
             return tile
         }
         pressable(tile, shape(Pal.card, 20, Pal.line))
-        tile.minimumHeight = dp(112)
+        tile.minimumHeight = dp(96)
         tile.addView(avatar(p.name, p.photo, 52))
         val n = label(p.name, 22f, Pal.text, bold = true, serif = true)
         n.gravity = Gravity.CENTER
@@ -177,7 +170,7 @@ class HomeActivity : Activity() {
         val frame = FrameLayout(this)
         val tile = vbox(4)
         tile.gravity = Gravity.CENTER
-        tile.minimumHeight = dp(90)
+        tile.minimumHeight = dp(80)
         tile.setPadding(dp(8), dp(10), dp(8), dp(10))
         pressable(tile, shape(Pal.paper, 16, Pal.border))
         tile.addView(icon(iconRes, 34, Pal.text2))
@@ -245,6 +238,11 @@ class HomeActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        Pal.init(this)
+        if (Pal.scale != builtScale) {
+            recreate()
+            return
+        }
         refresh()
         handler.post(tick)
         if (!registered) {

@@ -11,8 +11,8 @@ android {
         applicationId = "cz.stumplabs.launcher"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     // Vlastní klíč, aby šly nové verze instalovat přes staré (soukromé repo, jen pro rodinu)

@@ -35,6 +35,8 @@ object Prefs {
     fun setLockEnabled(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("lock", v).apply()
     fun jingle(ctx: Context) = p(ctx).getBoolean("jingle", true)
     fun setJingle(ctx: Context, v: Boolean) = p(ctx).edit().putBoolean("jingle", v).apply()
+    fun textScale(ctx: Context) = p(ctx).getFloat("textScale", 0.9f)
+    fun setTextScale(ctx: Context, v: Float) = p(ctx).edit().putFloat("textScale", v).apply()
     fun keepOnSec(ctx: Context) = p(ctx).getInt("keepOn", 60)
     fun setKeepOnSec(ctx: Context, v: Int) = p(ctx).edit().putInt("keepOn", v).apply()
 

@@ -94,6 +94,15 @@ class SetupActivity : Activity() {
         })
         list.addView(toggle("Znělka při spuštění", Prefs.jingle(this)) { Prefs.setJingle(this, it) })
 
+        val scales = floatArrayOf(0.8f, 0.9f, 1.0f)
+        val names = arrayOf("Malé", "Střední", "Velké")
+        val si = scales.indexOfFirst { Math.abs(it - Pal.scale) < 0.01f }.coerceAtLeast(0)
+        list.addView(secondaryButton("Velikost písma: " + names[si], R.drawable.ic_edit) {
+            Prefs.setTextScale(this, scales[(si + 1) % scales.size])
+            Pal.init(this)
+            render()
+        })
+
         val options = intArrayOf(30, 60, 120, 300)
         val cur = Prefs.keepOnSec(this)
         val keep = secondaryButton("Displej svítí: " + secondsText(cur), R.drawable.ic_lock) {

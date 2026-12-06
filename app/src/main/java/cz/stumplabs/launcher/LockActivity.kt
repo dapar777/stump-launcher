@@ -72,8 +72,8 @@ class LockActivity : Activity() {
         head.addView(date)
         clock = clockView(96f)
         clock.gravity = Gravity.CENTER
-        clock.setAutoSizeTextTypeUniformWithConfiguration(48, 96, 2, TypedValue.COMPLEX_UNIT_SP)
-        head.addView(clock, lp(h = dp(112)))
+        clock.setAutoSizeTextTypeUniformWithConfiguration((44 * Pal.scale).toInt(), (96 * Pal.scale).toInt(), 2, TypedValue.COMPLEX_UNIT_SP)
+        head.addView(clock, lp(h = dp(112 * Pal.scale)))
         root.addView(head)
 
         batteryHolder = vbox()

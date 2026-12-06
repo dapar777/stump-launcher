@@ -28,7 +28,11 @@ import android.widget.TextView
 object Pal {
     var dark = false
 
+    /** Měřítko všech textů (nastavení Velikost písma). */
+    var scale = 0.9f
+
     fun init(ctx: Context) {
+        scale = Prefs.textScale(ctx)
         dark = (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
             Configuration.UI_MODE_NIGHT_YES
     }
@@ -104,7 +108,7 @@ fun Context.label(
 ): TextView {
     val tv = TextView(this)
     tv.text = text
-    tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp)
+    tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * Pal.scale)
     tv.setTextColor(color)
     tv.typeface = when {
         serif && bold -> SERIF_BOLD
